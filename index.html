@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Կայքի առաջարկ՝ Orthodontic &amp; Dental Clinic</title>
+<meta name="description" content="Կայքի առաջարկ կլինիկայի համար։ Պաշտոնական կայք չէ, գրանցումը փորձնական է։">
+<meta property="og:title" content="Կայքի առաջարկ՝ Orthodontic &amp; Dental Clinic">
+<meta property="og:description" content="Պաշտոնական կայք չէ, գրանցումը փորձնական է։">
+<meta property="og:url" content="https://tigranisoyan.github.io/clinic-site-proposal/">
+<meta property="og:image" content="https://tigranisoyan.github.io/clinic-site-proposal/photos/gold-chair.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<style>
+/*
+  Colours come from the clinic itself: the blue-grey of its logo, the graphite
+  floor, white panels, and the gold of the treatment chair for the wire.
+*/
+:root {
+  --ink: #24303a;
+  --ink-soft: #51606c;
+  --accent: #23506f;
+  --accent-dark: #183a52;
+  --blue: #7f9db5;
+  --blue-dark: #23506f;
+  --brand: #b9c9d7;
+  --mist: #dde6ed;
+  --mist-soft: #f1f5f8;
+  --line: #cdd8e1;
+  --gold: #a8842c;
+  --steel: #52636f;
+  --error: #b3261e;
+  --paper: #fff;
+
+  /* A wire with one bracket for every quarter of an hour. */
+  --pitch: 1.75rem;
+  --wire:
+    repeating-linear-gradient(to right, transparent 0 calc(var(--pitch) * 0.26), var(--steel) 0 calc(var(--pitch) * 0.74), transparent 0 var(--pitch)),
+    linear-gradient(var(--gold), var(--gold)) center / 100% 3px no-repeat;
+  /* Every font here has Armenian letters, so text never mixes two styles. */
+  --font: system-ui, -apple-system, "Segoe UI", "Noto Sans Armenian", sans-serif;
+  --round: 1.25rem;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1.0625rem/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+address { font-style: normal; }
+h1, h2, h3 { line-height: 1.16; letter-spacing: 0; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); font-weight: 700; }
+h2 { font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+a { color: var(--blue-dark); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 3px; border-radius: 0.375rem; }
+
+.wrap { width: min(100% - 2.5rem, 73rem); margin-inline: auto; }
+.lede { font-size: 1.1875rem; color: var(--ink-soft); max-width: 36rem; }
+.link { font-weight: 600; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.75rem 1rem; background: var(--ink); color: var(--paper); border-radius: 0.5rem; }
+.skip:focus { top: 1rem; color: var(--paper); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem; padding: 0.625rem 1.625rem;
+  border: 2px solid transparent; border-radius: 99rem;
+  background: var(--accent); color: var(--paper);
+  font: 700 1.0625rem/1.2 var(--font); text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s;
+}
+.button:hover { background: var(--accent-dark); color: var(--paper); }
+.button:focus-visible { border-radius: 99rem; }
+.button--small { min-height: 2.75rem; padding: 0.5rem 1.25rem; font-size: 1rem; }
+.button--quiet { min-height: 2.75rem; padding: 0.375rem 1.125rem; background: transparent; border-color: var(--line); color: var(--ink); font-size: 1rem; }
+.button--quiet:hover { background: var(--mist); border-color: var(--mist); color: var(--ink); }
+
+.defs { position: absolute; }
+.logo__tooth { fill: var(--paper); stroke: var(--steel); stroke-width: 1.5; }
+.logo__wire { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; }
+.logo__bracket { fill: var(--steel); }
+
+/* Says that this is a proposal, on every page, for as long as it is one. */
+.draft { padding-block: 0.625rem; background: var(--ink); color: var(--paper); font-size: 0.9375rem; line-height: 1.4; }
+.draft .wrap { display: block; }
+
+/* Header */
+.top { background: var(--mist); }
+.top__row { display: flex; align-items: center; gap: 1.75rem; min-height: 5rem; }
+.logo { display: inline-flex; align-items: center; gap: 0.75rem; margin-right: auto; color: var(--ink); font-size: 1.0625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.logo:hover { color: var(--ink); }
+.top__nav { display: flex; gap: 1.75rem; }
+.top__nav a, .top__phone { color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.top__nav a:hover, .top__phone:hover { text-decoration: underline; }
+
+/* Hero */
+.hero { background: var(--mist); padding-block: 1.5rem 4rem; }
+.hero__grid {
+  display: grid; column-gap: clamp(2rem, 6vw, 6rem); align-items: start;
+  grid-template: "text photo" auto "ask photo" 1fr / minmax(0, 1fr) minmax(0, 29rem);
+}
+.hero__text { grid-area: text; padding-top: clamp(1rem, 3vw, 2.5rem); }
+.hero h1 { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.1; letter-spacing: 0; }
+.hero .lede { margin-top: 1.25rem; color: var(--ink); max-width: 32rem; }
+.hero__photo { grid-area: photo; display: block; width: 100%; height: auto; border-radius: var(--round); clip-path: url(#panel); }
+
+.ask { grid-area: ask; margin-top: 2.25rem; max-width: 35rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.chips legend { margin-bottom: 0.75rem; font-weight: 700; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.chip span { display: block; padding: 0.625rem 1.125rem; border: 2px solid var(--paper); border-radius: 99rem; background: var(--paper); font-weight: 600; }
+.chip:hover span { border-color: var(--blue); }
+.chip input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.chip input:focus-visible + span { outline: 3px solid var(--blue-dark); outline-offset: 3px; }
+.ask__answer { min-height: 3.2rem; margin-top: 1rem; }
+.ask__go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.75rem; }
+.ask__urgent { margin-top: 1.5rem; font-size: 0.9375rem; color: var(--ink-soft); }
+
+/* Next free times */
+.soon { border-bottom: 1px solid var(--line); }
+.soon__row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: center; gap: 2.5rem; padding-block: 2rem; }
+.soon h2 { font-size: 1.5rem; }
+.soon__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.soon__list a { display: grid; padding: 0.5rem 1.25rem; border-left: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.soon__day, .soon__who { font-size: 0.9375rem; color: var(--ink-soft); }
+.soon__time { font-size: 1.875rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.soon__list a:hover .soon__time { color: var(--accent); text-decoration: underline; text-decoration-thickness: 3px; }
+
+.section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.section__head { display: grid; gap: 0.75rem; margin-bottom: 2rem; }
+.section__head h2 { max-width: 24ch; }
+.section__head p { color: var(--ink-soft); }
+
+/* Treatments: the wire is as long as the visit. */
+.prices { width: 100%; border-collapse: collapse; }
+.prices tr { border-top: 1px solid var(--line); }
+.prices tr:last-child { border-bottom: 1px solid var(--line); }
+.prices th, .prices td { padding: 1.125rem 0; text-align: left; vertical-align: middle; font-weight: 500; }
+.prices th { width: 52%; padding-right: 2.5rem; }
+.prices__name { display: block; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.prices__what { display: block; color: var(--ink-soft); font-size: 1rem; }
+.prices__time > span:last-child { color: var(--ink-soft); font-size: 0.9375rem; white-space: nowrap; }
+.squeeze { display: inline-block; vertical-align: -0.2em; height: 1.125rem; margin-right: 0.75rem; background: var(--wire); }
+.squeeze--30 { width: calc(var(--pitch) * 2); }
+.squeeze--60 { width: calc(var(--pitch) * 4); }
+.squeeze--90 { width: calc(var(--pitch) * 6); }
+.squeeze--120 { width: calc(var(--pitch) * 8); }
+.prices__price { font-size: 1.25rem; font-weight: 700 !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prices__price small { font-size: 0.9375rem; font-weight: 500; color: var(--ink-soft); }
+.prices td.prices__book { text-align: right; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .squeeze { animation: squeeze linear both; animation-timeline: view(); animation-range: entry 0% cover 9%; }
+    @keyframes squeeze { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  }
+}
+
+/* How teeth are straightened */
+.path { background: var(--brand); padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+.path .section__head { margin-bottom: 0; }
+.path .section__head p { color: var(--ink); }
+.smile { display: block; width: 100%; max-width: 60rem; height: auto; margin: 1rem auto; }
+.smile__tooth path { fill: var(--paper); stroke: #93a8b9; stroke-width: 2; }
+.smile__braces { transition: opacity 0.35s; }
+.smile__braces.is-off { opacity: 0; }
+.smile__wire { fill: none; stroke: var(--gold); stroke-width: 6; stroke-linecap: round; }
+.smile__bracket rect { fill: var(--steel); }
+.smile__bracket path { fill: none; stroke: var(--brand); stroke-width: 3; }
+.path__slide { width: calc(80% + 2.25rem); margin-inline: auto; }
+.path__slide label { display: block; margin-bottom: 0.25rem; font-weight: 700; text-align: center; }
+.path__slide input {
+  display: block; width: 100%; height: 2.75rem; margin: 0; appearance: none; cursor: grab;
+  background: linear-gradient(var(--ink), var(--ink)) center / calc(100% - 2.25rem) 4px no-repeat;
+}
+.path__slide input:active { cursor: grabbing; }
+.path__slide input::-webkit-slider-thumb { appearance: none; width: 2.25rem; height: 2.25rem; border: 4px solid var(--ink); border-radius: 0.625rem; background: var(--paper); }
+.path__slide input::-moz-range-thumb { box-sizing: border-box; width: 2.25rem; height: 2.25rem; border: 4px solid var(--ink); border-radius: 0.625rem; background: var(--paper); }
+.path__steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 1rem; text-align: center; }
+.path__steps li { padding: 1rem 0.875rem; border-radius: var(--round); }
+.path__steps h3 { font-size: 1.0625rem; }
+.path__steps p { margin-top: 0.375rem; font-size: 1rem; }
+.path.is-live .is-now { background: var(--paper); }
+
+/* Photos of the clinic */
+.rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.rooms img, .doctor__wall img { display: block; width: 100%; height: auto; border-radius: var(--round); }
+.rooms p, .doctor__wall figcaption { margin-top: 0.625rem; font-weight: 600; }
+
+/* Dentists */
+.doctor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
+.people { display: grid; gap: 2.5rem; margin-top: 1.75rem; }
+.people > li { display: grid; justify-items: start; gap: 0.5rem; }
+.people h3 { font-size: 1.75rem; }
+.people__role { font-weight: 700; color: var(--blue-dark); }
+.people__lang { color: var(--ink-soft); }
+.week { display: flex; gap: 0.3125rem; margin-block: 0.5rem; }
+.week li { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; border: 1px solid var(--line); color: var(--ink-soft); font-size: 0.8125rem; font-weight: 600; }
+.week li.is-in { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* Questions and address */
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: clamp(2.5rem, 7vw, 6rem); align-items: start; }
+.faq { margin-top: 1.5rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 700; }
+.faq summary { padding-block: 1.125rem; font-size: 1.125rem; }
+.faq summary::marker { color: var(--accent); }
+.faq p { padding-bottom: 1.375rem; max-width: 38rem; color: var(--ink-soft); }
+.visit__box { padding: 2rem; border-radius: var(--round); background: var(--mist-soft); }
+.visit__box address { margin-block: 1rem 1.5rem; line-height: 1.75; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { padding-block: 0.4375rem; border-top: 1px solid var(--line); text-align: left; font-weight: 500; }
+.hours td { text-align: right; }
+
+/* Footer */
+.foot { background: var(--ink); color: var(--brand); padding-block: 3rem 2rem; }
+.foot a { color: var(--paper); }
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 4rem; }
+.foot__name { color: var(--paper); font-size: 1.25rem; font-weight: 700; }
+.foot nav { display: flex; gap: 1.5rem; }
+.foot__demo { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid #46545f; font-size: 0.9375rem; }
+
+/* Booking pages */
+.page { padding-block: clamp(2rem, 4vw, 3rem) 6rem; }
+.page > h1 + .lede { margin-top: 0.75rem; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 34rem; margin-bottom: 2.5rem; padding-bottom: 1.375rem; color: var(--ink-soft); font-size: 0.9375rem; font-weight: 600; }
+.steps [aria-current] { color: var(--ink); font-weight: 700; }
+.steps::before, .steps::after { content: ""; position: absolute; left: 0; bottom: 0; height: 0.875rem; }
+.steps::before { width: 100%; background: linear-gradient(var(--line), var(--line)) center / 100% 3px no-repeat; }
+.steps::after { background: var(--wire); }
+/* Cut only between brackets, never through one. */
+.steps--1::after { width: 21%; width: round(21%, var(--pitch)); }
+.steps--2::after { width: 47%; width: round(47%, var(--pitch)); }
+.steps--3::after { width: 100%; }
+
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.choices a { display: grid; grid-template-rows: auto 1fr auto; gap: 0.375rem; height: 100%; padding: 1.375rem 1.5rem; border: 2px solid var(--line); border-radius: var(--round); color: var(--ink); text-decoration: none; }
+.choices a:hover { border-color: var(--blue); background: var(--mist-soft); }
+.choices__name { font-size: 1.25rem; font-weight: 700; }
+.choices__what { color: var(--ink-soft); font-size: 1rem; }
+.choices__facts { display: flex; justify-content: space-between; margin-top: 0.625rem; }
+
+.picked { margin-top: 0.75rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+.tabs a { padding: 0.5625rem 1.125rem; border: 2px solid var(--line); border-radius: 99rem; color: var(--ink); font-weight: 600; text-decoration: none; }
+.tabs a:hover { border-color: var(--blue); }
+.tabs a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.weekbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-block: 2rem 1rem; }
+.weekbar h2 { font-size: 1.375rem; }
+.weekbar div { display: flex; gap: 0.5rem; }
+.days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; }
+.dayslots { padding-top: 0.875rem; border-top: 3px solid var(--ink); }
+.dayslots.is-empty { border-color: var(--line); color: var(--ink-soft); }
+.dayslots h3 { font-size: 1.0625rem; font-weight: 500; letter-spacing: 0; }
+.dayslots h4 { margin-block: 1rem 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--ink-soft); }
+.dayslots ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4375rem; }
+.dayslots li a { display: grid; place-items: center; min-height: 2.75rem; border-radius: 0.75rem; background: var(--mist); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }
+.dayslots li a:hover { background: var(--accent); color: var(--paper); }
+.dayslots__none { margin-top: 0.75rem; font-size: 0.9375rem; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.split > div > * + * { margin-top: 1.25rem; }
+.page > h1 + .split { margin-top: 1.75rem; }
+.ticket { padding: 1.75rem; border-radius: var(--round); background: var(--mist); }
+.ticket__day { font-size: 1.125rem; font-weight: 700; }
+.ticket__time { font-size: 3.25rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.ticket__time span { display: inline-block; margin-left: 0.25rem; font-size: 1.125rem; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); }
+.ticket dl { margin-block: 1.25rem; }
+.ticket dl:last-child { margin-bottom: 0; }
+.ticket dl div { display: grid; grid-template-columns: 6rem 1fr; padding-block: 0.5625rem; border-top: 1px solid var(--brand); }
+.ticket dt { color: var(--ink-soft); }
+.ticket dd { font-weight: 600; overflow-wrap: break-word; }
+.ticket.is-cancelled .ticket__time, .ticket.is-cancelled .ticket__day { text-decoration: line-through; color: var(--ink-soft); }
+
+.form { display: grid; gap: 1.375rem; max-width: 38rem; }
+.form .button { justify-self: start; margin-top: 0.375rem; }
+.form__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.375rem; align-items: start; }
+.field label { display: block; font-weight: 700; }
+.field__help { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.4; }
+.field input:not([type="checkbox"]), .field textarea {
+  display: block; width: 100%; min-height: 3.125rem; margin-top: 0.4375rem; padding: 0.6875rem 0.875rem;
+  border: 2px solid #8397a6; border-radius: 0.75rem; background: var(--paper); color: var(--ink); font: 500 1.0625rem/1.4 var(--font);
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--blue-dark); outline: 3px solid var(--mist); outline-offset: 0; }
+.field.has-error input:not([type="checkbox"]), .field.has-error textarea { border-color: var(--error); }
+.field__error { margin-top: 0.375rem; color: var(--error); font-size: 0.9375rem; font-weight: 600; }
+.field--check label { display: flex; gap: 0.75rem; font-weight: 500; cursor: pointer; }
+.field--check input { flex: none; width: 1.375rem; height: 1.375rem; margin: 0.125rem 0 0; accent-color: var(--ink); }
+.trap { position: absolute; left: -200vw; }
+
+.notice { margin-block: 1rem; padding: 0.875rem 1.125rem; border-radius: 0.75rem; background: var(--mist); font-weight: 600; }
+.notice--error { background: #fde8e7; color: #8f1721; }
+.notice--warning { background: #fff0cf; color: #5c4100; }
+.cancel { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.cancel p { margin-block: 0.75rem 1rem; }
+.prose { max-width: 44rem; }
+.prose h2 { margin-top: 2rem; font-size: 1.375rem; }
+.prose p { margin-top: 0.5rem; }
+
+@media (max-width: 60rem) {
+  .dayslots ul { grid-template-columns: 1fr; }
+  .top__nav { display: none; }
+  .soon__row { grid-template-columns: 1fr; gap: 1.25rem; }
+  .soon__list a { padding-inline: 1rem; }
+  .path__slide { width: 100%; }
+  .path__steps { grid-template-columns: 1fr; text-align: left; }
+  .path__steps h3 { font-size: 1.25rem; }
+  .path.is-live .path__steps li:not(.is-now) { display: none; }
+  .path.is-live .is-now { padding: 1.25rem; min-height: 9.5rem; }
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doctor { grid-template-columns: 1fr; }
+  .doctor__wall { max-width: 25rem; }
+  .visit { grid-template-columns: 1fr; }
+}
+@media (max-width: 48rem) {
+  :root { --pitch: 1.125rem; }
+  body { font-size: 1rem; }
+  .top__row { min-height: 4.25rem; gap: 1rem; }
+  .top__phone { display: none; }
+  .hero { padding-bottom: 3rem; }
+  .hero__grid { grid-template: "text" "photo" "ask" / minmax(0, 1fr); }
+  .hero__photo { margin-top: 1.5rem; aspect-ratio: 1; object-fit: cover; object-position: 50% 60%; }
+  .hero__text { padding-top: 0.5rem; }
+  .soon__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
+  .prices, .prices tbody { display: block; }
+  .prices tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.375rem 1rem; align-items: center; padding-block: 1.25rem; }
+  .prices th, .prices td { width: auto; padding: 0; }
+  .prices th { display: contents; }
+  .prices__name { grid-column: 1 / -1; }
+  .prices__what { grid-column: 1 / -1; }
+  .prices__time { grid-column: 1; grid-row: 3; margin-top: 0.5rem; white-space: nowrap; }
+  .prices__book { grid-column: 2; grid-row: 3 / span 2; align-self: end; }
+  .prices__price { grid-column: 1; grid-row: 4; }
+  .squeeze { height: 0.875rem; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .ticket { padding: 1.375rem; }
+  .ticket dl div { grid-template-columns: minmax(0, 1fr); }
+  .split--form .ticket { order: -1; }
+  .weekbar { flex-wrap: wrap; }
+  .dayslots.is-past { display: none; }
+  .days { grid-auto-flow: row; gap: 1.75rem; }
+  .dayslots ul { grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); }
+}
+@media (max-width: 30rem) {
+  .form__pair { grid-template-columns: 1fr; }
+  .button--small { padding-inline: 1.125rem; }
+}
+
+[hidden] { display: none !important; }
+h1:focus { outline: none; }
+html { scroll-padding-top: 6rem; }
+.draft { position: sticky; top: 0; z-index: 5; }
+.field input[readonly], .field textarea[readonly] { border-style: dashed; background: var(--mist-soft); color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<p class="draft"><span class="wrap"><b>Սա կայքի առաջարկ է, ոչ թե կլինիկայի պաշտոնական կայքը։</b> Գրանցումը փորձնական է. իրական այցի համար զանգահարեք կլինիկա։</span></p>
+<header class="top"><div class="wrap top__row">
+      
+<a class="logo" href="#start" lang="en">
+  <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+    <path class="logo__tooth" d="M9 6c5-4 9-1 13-1s8-3 13 1c6 5 4 13 2 18-1 4-2 15-6 16-4 0-3-12-9-12s-5 12-9 12c-4-1-5-12-6-16C5 19 3 11 9 6Z"/>
+    <path class="logo__wire" d="M1 18c14-3 28-3 42 0"/>
+    <rect class="logo__bracket" x="16" y="10.5" width="12" height="11" rx="2"/>
+  </svg>
+  <span>Orthodontic &amp;<br>Dental Clinic</span>
+</a>
+
+      <nav class="top__nav" aria-label="Գլխավոր ընտրացանկ">
+        <a href="#services">Ծառայություններ</a>
+        <a href="#path">Ընթացքը</a>
+        <a href="#dentists">Բժիշկներ</a>
+        <a href="#visit">Հասցե</a>
+      </nav>
+      <a class="top__phone" href="tel:+37491595777">+374 91 59 57 77</a>
+      <a class="button button--small" href="#book">Գրանցվել</a>
+    </div></header>
+<main id="main" tabindex="-1">
+  <div data-view="home"><svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  
+  <clipPath id="panel" clipPathUnits="objectBoundingBox">
+    <path d="M.1 .05 .9 .004Q.985 0 .988 .07L1 .8Q1 .872 .93 .885L.2 .995Q.122 1.004 .108 .93L.004 .14Q-.006 .06 .1 .05Z"/>
+  </clipPath>
+</svg>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <h1>Ուղղում ենք ատամներն ու կծվածքը</h1>
+      <p class="lede">Բրեկետներ, թափանցիկ կապաներ, ծնոտային հոդի բուժում և բերանի խոռոչի վիրաբուժություն Երևանում։</p>
+    </div>
+    <img class="hero__photo" src="photos/gold-chair.jpg" width="840" height="1120" alt="Բուժման սենյակ ոսկեգույն աթոռով և կլոր լույսերով" fetchpriority="high">
+    <form class="ask" id="start">
+      
+      <fieldset class="chips">
+        <legend>Ինչո՞ւ եք գալիս</legend>
+        
+          <label class="chip">
+            <input type="radio" name="symptom" value="crooked"
+                   data-treatment="Օրթոդոնտի խորհրդատվություն" data-minutes="30"
+                   data-price="">
+            <span>Ատամները ծուռ են</span>
+          </label>
+        
+          <label class="chip">
+            <input type="radio" name="symptom" value="bite"
+                   data-treatment="Օրթոդոնտի խորհրդատվություն" data-minutes="30"
+                   data-price="">
+            <span>Կծվածքը սխալ է</span>
+          </label>
+        
+          <label class="chip">
+            <input type="radio" name="symptom" value="have-braces"
+                   data-treatment="Բրեկետների կարգավորում" data-minutes="30"
+                   data-price="">
+            <span>Արդեն ունեմ բրեկետներ</span>
+          </label>
+        
+          <label class="chip">
+            <input type="radio" name="symptom" value="jaw"
+                   data-treatment="Ծնոտային հոդի բուժում" data-minutes="60"
+                   data-price="">
+            <span>Ծնոտը ցավում է</span>
+          </label>
+        
+          <label class="chip">
+            <input type="radio" name="symptom" value="remove"
+                   data-treatment="Բերանի խոռոչի վիրաբուժություն" data-minutes="60"
+                   data-price="">
+            <span>Պետք է ատամ հեռացնել</span>
+          </label>
+        
+      </fieldset>
+      <p class="ask__answer" data-answer role="status">Վստահ չե՞ք։ Բաց թողեք և ծառայությունն ընտրեք հաջորդ էջում։</p>
+      <div class="ask__go">
+        <button class="button" type="submit">Տեսնել ազատ ժամերը</button>
+        <a class="link" href="https://wa.me/37491595777" target="_blank" rel="noopener">Գրել WhatsApp-ով</a>
+      </div>
+      <p class="ask__urgent">Դեմքն այտուցվե՞լ է, կամ դժվա՞ր է շնչել կամ կուլ տալ։ Անմիջապես զանգահարեք <a href="tel:103">103</a>։</p>
+    </form>
+  </div>
+</section>
+
+
+<section class="soon" aria-labelledby="soon-title">
+  <div class="wrap soon__row">
+    <h2 id="soon-title">Խորհրդատվության մոտակա ժամերը</h2>
+    <ul class="soon__list"></ul>
+  </div>
+</section>
+
+
+<section class="section wrap" id="services" aria-labelledby="services-title">
+  <div class="section__head">
+    <h2 id="services-title">Ինչ ենք անում և որքան է տևում մեկ այցը</h2>
+    <p>Լարի վրա ամեն բրեկետը 15 րոպե է։ Գները կասի բժիշկը զննումից հետո։</p>
+  </div>
+  <table class="prices">
+    <thead class="sr-only"><tr><th scope="col">Ծառայություն</th><th scope="col">Մեկ այցի տևողություն</th><th scope="col">Գրանցում</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <th scope="row"><span class="prices__name">Օրթոդոնտի խորհրդատվություն</span><span class="prices__what">Բժիշկը զննում է ատամներն ու կծվածքը, պատասխանում է հարցերին և առաջարկում ուղղման տարբերակներ։</span></th>
+        <td class="prices__time"><span class="squeeze squeeze--30" aria-hidden="true"></span><span>30 րոպե</span></td>
+        
+        <td class="prices__book"><a class="button button--quiet" href="#time-check-up">Գրանցվել<span class="sr-only">՝ Օրթոդոնտի խորհրդատվություն</span></a></td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><span class="prices__name">Բրեկետների տեղադրում</span><span class="prices__what">Բրեկետներն ամրացվում են ատամներին, իսկ դրանց միջով անցնող լարը կամաց-կամաց ուղղում է շարքը։</span></th>
+        <td class="prices__time"><span class="squeeze squeeze--90" aria-hidden="true"></span><span>90 րոպե</span></td>
+        
+        <td class="prices__book"><a class="button button--quiet" href="#time-braces">Գրանցվել<span class="sr-only">՝ Բրեկետների տեղադրում</span></a></td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><span class="prices__name">Բրեկետների կարգավորում</span><span class="prices__what">Հերթական այց բուժման ընթացքում։ Բժիշկը ստուգում է ատամները և փոխում կամ ձգում լարը։</span></th>
+        <td class="prices__time"><span class="squeeze squeeze--30" aria-hidden="true"></span><span>30 րոպե</span></td>
+        
+        <td class="prices__book"><a class="button button--quiet" href="#time-braces-visit">Գրանցվել<span class="sr-only">՝ Բրեկետների կարգավորում</span></a></td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><span class="prices__name">Թափանցիկ կապաներ</span><span class="prices__what">Ատամներն ուղղվում են հերթով փոխվող հանովի կապաներով։ Հանում եք ուտելիս և ատամները մաքրելիս։</span></th>
+        <td class="prices__time"><span class="squeeze squeeze--60" aria-hidden="true"></span><span>60 րոպե</span></td>
+        
+        <td class="prices__book"><a class="button button--quiet" href="#time-aligners">Գրանցվել<span class="sr-only">՝ Թափանցիկ կապաներ</span></a></td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><span class="prices__name">Ծնոտային հոդի բուժում</span><span class="prices__what">Երբ ծնոտը ցավում է, չխկչխկում կամ դժվար է բացվում։ Բժիշկը ստուգում է հոդն ու կծվածքը։</span></th>
+        <td class="prices__time"><span class="squeeze squeeze--60" aria-hidden="true"></span><span>60 րոպե</span></td>
+        
+        <td class="prices__book"><a class="button button--quiet" href="#time-jaw-joint">Գրանցվել<span class="sr-only">՝ Ծնոտային հոդի բուժում</span></a></td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><span class="prices__name">Բերանի խոռոչի վիրաբուժություն</span><span class="prices__what">Ատամի հեռացում և բերանի խոռոչի այլ վիրահատական միջամտություններ։</span></th>
+        <td class="prices__time"><span class="squeeze squeeze--60" aria-hidden="true"></span><span>60 րոպե</span></td>
+        
+        <td class="prices__book"><a class="button button--quiet" href="#time-surgery">Գրանցվել<span class="sr-only">՝ Բերանի խոռոչի վիրաբուժություն</span></a></td>
+      </tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section class="path" id="path" aria-labelledby="path-title" data-path>
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="path-title">Ինչպես են ուղղվում ատամները</h2>
+      <p>Պարզեցված պատկեր է։ Ընթացքն ու արդյունքը ամեն մարդու մոտ տարբեր են։</p>
+    </div>
+    <svg class="smile" viewBox="0 0 1000 300" aria-hidden="true" focusable="false">
+      
+        <g class="smile__tooth" data-x="74.7" data-y="128.3" data-dx="6" data-dy="4" data-turn="-6" transform="translate(74.7 128.3) translate(6 4) rotate(-6)">
+          <path d="M-26.3,-39.0C-22.2,-59.6 22.2,-59.6 26.3,-39.0C32.4,-10.8 33.7,16.3 31.7,43.4Q31.0,54.2 22.2,54.2H-22.2Q-31.0,54.2 -31.7,43.4C-33.7,16.3 -32.4,-10.8 -26.3,-39.0Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="149.7" data-y="135.3" data-dx="10" data-dy="-10" data-turn="8" transform="translate(149.7 135.3) translate(10 -10) rotate(8)">
+          <path d="M-30.5,-43.0C-25.8,-65.7 25.8,-65.7 30.5,-43.0C37.5,-12.0 39.1,17.9 36.8,47.8Q36.0,59.8 25.8,59.8H-25.8Q-36.0,59.8 -36.8,47.8C-39.1,17.9 -37.5,-12.0 -30.5,-43.0Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="238.7" data-y="141.8" data-dx="20" data-dy="-30" data-turn="12" transform="translate(238.7 141.8) translate(20 -30) rotate(12)">
+          <path d="M-36.8,-51.0C-31.1,-78.0 31.1,-78.0 36.8,-51.0C45.3,-14.2 47.2,21.3 44.4,44.0Q37.8,65.2 0,79.4Q-37.8,65.2 -44.4,44.0C-47.2,21.3 -45.3,-14.2 -36.8,-51.0Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="334.6" data-y="146.7" data-dx="8" data-dy="16" data-turn="-14" transform="translate(334.6 146.7) translate(8 16) rotate(-14)">
+          <path d="M-35.8,-46.0C-30.3,-70.3 30.3,-70.3 35.8,-46.0C44.0,-12.8 45.8,19.2 43.1,51.2Q42.2,63.9 30.3,63.9H-30.3Q-42.2,63.9 -43.1,51.2C-45.8,19.2 -44.0,-12.8 -35.8,-46.0Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="440.9" data-y="149.6" data-dx="4" data-dy="-4" data-turn="7" transform="translate(440.9 149.6) translate(4 -4) rotate(7)">
+          <path d="M-44.7,-52.5C-37.8,-80.3 37.8,-80.3 44.7,-52.5C55.0,-14.6 57.3,21.9 53.9,58.4Q52.7,73.0 37.8,73.0H-37.8Q-52.7,73.0 -53.9,58.4C-57.3,21.9 -55.0,-14.6 -44.7,-52.5Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="559.1" data-y="149.6" data-dx="-10" data-dy="6" data-turn="-9" transform="translate(559.1 149.6) translate(-10 6) rotate(-9)">
+          <path d="M-44.7,-52.5C-37.8,-80.3 37.8,-80.3 44.7,-52.5C55.0,-14.6 57.3,21.9 53.9,58.4Q52.7,73.0 37.8,73.0H-37.8Q-52.7,73.0 -53.9,58.4C-57.3,21.9 -55.0,-14.6 -44.7,-52.5Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="665.4" data-y="146.7" data-dx="-4" data-dy="-14" data-turn="13" transform="translate(665.4 146.7) translate(-4 -14) rotate(13)">
+          <path d="M-35.8,-46.0C-30.3,-70.3 30.3,-70.3 35.8,-46.0C44.0,-12.8 45.8,19.2 43.1,51.2Q42.2,63.9 30.3,63.9H-30.3Q-42.2,63.9 -43.1,51.2C-45.8,19.2 -44.0,-12.8 -35.8,-46.0Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="761.3" data-y="141.8" data-dx="-24" data-dy="-22" data-turn="-10" transform="translate(761.3 141.8) translate(-24 -22) rotate(-10)">
+          <path d="M-36.8,-51.0C-31.1,-78.0 31.1,-78.0 36.8,-51.0C45.3,-14.2 47.2,21.3 44.4,44.0Q37.8,65.2 0,79.4Q-37.8,65.2 -44.4,44.0C-47.2,21.3 -45.3,-14.2 -36.8,-51.0Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="850.3" data-y="135.3" data-dx="-8" data-dy="12" data-turn="9" transform="translate(850.3 135.3) translate(-8 12) rotate(9)">
+          <path d="M-30.5,-43.0C-25.8,-65.7 25.8,-65.7 30.5,-43.0C37.5,-12.0 39.1,17.9 36.8,47.8Q36.0,59.8 25.8,59.8H-25.8Q-36.0,59.8 -36.8,47.8C-39.1,17.9 -37.5,-12.0 -30.5,-43.0Z"/>
+        </g>
+      
+        <g class="smile__tooth" data-x="925.3" data-y="128.3" data-dx="-10" data-dy="0" data-turn="-5" transform="translate(925.3 128.3) translate(-10 0) rotate(-5)">
+          <path d="M-26.3,-39.0C-22.2,-59.6 22.2,-59.6 26.3,-39.0C32.4,-10.8 33.7,16.3 31.7,43.4Q31.0,54.2 22.2,54.2H-22.2Q-31.0,54.2 -31.7,43.4C-33.7,16.3 -32.4,-10.8 -26.3,-39.0Z"/>
+        </g>
+      
+      <g class="smile__braces" data-braces>
+        <path class="smile__wire" data-wire/>
+        
+          <g class="smile__bracket" transform="translate(74.7 128.3) translate(6 4) rotate(-6)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(149.7 135.3) translate(10 -10) rotate(8)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(238.7 141.8) translate(20 -30) rotate(12)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(334.6 146.7) translate(8 16) rotate(-14)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(440.9 149.6) translate(4 -4) rotate(7)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(559.1 149.6) translate(-10 6) rotate(-9)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(665.4 146.7) translate(-4 -14) rotate(13)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(761.3 141.8) translate(-24 -22) rotate(-10)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(850.3 135.3) translate(-8 12) rotate(9)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+          <g class="smile__bracket" transform="translate(925.3 128.3) translate(-10 0) rotate(-5)"><rect x="-17" y="-16" width="34" height="32" rx="5"/><path d="M-17 0H17M0-16V16"/></g>
+        
+      </g>
+    </svg>
+    <div class="path__slide" data-slide hidden>
+      <label for="stage">Շարժեք սահիչը</label>
+      <input id="stage" type="range" min="0" max="4" step="1" value="2">
+    </div>
+    <ol class="path__steps">
+      <li><h3>Խորհրդատվություն</h3><p>Բժիշկը զննում է ատամները, կծվածքը և ծնոտը։</p></li><li><h3>Բուժման պլան</h3><p>Նկարներից և չափումներից հետո բժշկի հետ ընտրում եք բրեկետներ կամ կապաներ։</p></li><li><h3>Բրեկետներ և լար</h3><p>Բրեկետներն ամրացվում են ատամներին, և լարը սկսում է դրանք տեղաշարժել։</p></li><li><h3>Կարգավորման այցեր</h3><p>Լարը պարբերաբար փոխվում է, և ատամնաշարն աստիճանաբար ուղղվում է։</p></li><li><h3>Ռետեյներ</h3><p>Բրեկետները հանվում են։ Ռետեյները պահում է ատամները նոր տեղում։</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section wrap" id="inside" aria-labelledby="inside-title">
+  <h2 id="inside-title">Կլինիկան ներսից</h2>
+  <ul class="rooms">
+    <li><img src="photos/reception.jpg" width="840" height="1120" loading="lazy" alt="Լուսավոր սրահ կլոր լամպերով և ապակե միջնորմով"><p>Գլխավոր սրահը</p></li>
+    <li><img src="photos/waiting.jpg" width="840" height="1120" loading="lazy" alt="Սպիտակ նստարան, պատին՝ բրեկետներով ատամների քանդակ"><p>Սպասասրահը</p></li>
+    <li><img src="photos/gold-room.jpg" width="840" height="1120" loading="lazy" alt="Սենյակ ոսկեգույն աթոռով և ապակե պատով"><p>Ոսկեգույն սենյակը</p></li>
+    <li><img src="photos/red-chair.jpg" width="840" height="1120" loading="lazy" alt="Սպիտակ սենյակ կարմիր աթոռով"><p>Կարմիր սենյակը</p></li>
+  </ul>
+</section>
+
+<section class="wrap doctor" id="dentists" aria-labelledby="dentists-title">
+  <div>
+    <h2 id="dentists-title">Ով է ընդունում</h2>
+    <ul class="people">
+      
+        <li>
+          <h3>Բժշկի անունը</h3>
+          <p class="people__role">Օրթոդոնտ</p>
+          
+          
+          <ul class="week" aria-label="Աշխատանքային օրեր">
+            
+              <li class="is-in"><span aria-hidden="true">երկ</span><span class="sr-only">Երկուշաբթի՝ ընդունում է</span></li>
+            
+              <li class="is-in"><span aria-hidden="true">երք</span><span class="sr-only">Երեքշաբթի՝ ընդունում է</span></li>
+            
+              <li class="is-in"><span aria-hidden="true">չրք</span><span class="sr-only">Չորեքշաբթի՝ ընդունում է</span></li>
+            
+              <li class="is-in"><span aria-hidden="true">հնգ</span><span class="sr-only">Հինգշաբթի՝ ընդունում է</span></li>
+            
+              <li class="is-in"><span aria-hidden="true">ուրբ</span><span class="sr-only">Ուրբաթ՝ ընդունում է</span></li>
+            
+              <li class="is-in"><span aria-hidden="true">շբթ</span><span class="sr-only">Շաբաթ՝ ընդունում է</span></li>
+            
+          </ul>
+          <a class="link" href="#time-check-up" data-dentist="1">Տեսնել ազատ ժամերը<span class="sr-only">՝ Բժշկի անունը</span></a>
+        </li>
+      
+    </ul>
+  </div>
+  <figure class="doctor__wall">
+    <img src="photos/certificates.jpg" width="840" height="1120" loading="lazy" alt="Պատ, որի վրա ապակու տակ փակցված են վկայականներ">
+    <figcaption>Վկայականների պատը կլինիկայում</figcaption>
+  </figure>
+</section>
+
+<section class="wrap section visit" id="visit">
+  <div>
+    <h2>Հաճախ տրվող հարցեր</h2>
+    <div class="faq">
+      
+        <details open><summary>Բրեկետնե՞ր, թե՞ թափանցիկ կապաներ</summary><p>Կապաները հանում եք ուտելիս և ատամները մաքրելիս, բրեկետները մնում են ատամներին մինչև բուժման ավարտը։ Որն է հարմար ձեզ, կասի բժիշկը զննումից հետո։</p></details>
+      
+        <details><summary>Ո՞ր տարիքում արժե գալ օրթոդոնտի մոտ</summary><p>Երեխային արժե ցույց տալ մոտ յոթ տարեկանում, երբ փոխվում են ատամները։ Մեծահասակների ատամները նույնպես ուղղվում են։</p></details>
+      
+        <details><summary>Բրեկետը պոկվել է, կամ լարը ծակում է։ Ի՞նչ անել</summary><p>Զանգահարեք կլինիկա և պայմանավորվեք այցի մասին։ Մինչ այդ լարի ծակող ծայրը կարող եք ծածկել օրթոդոնտիկ մոմով։</p></details>
+      
+        <details><summary>Կարո՞ղ եմ չեղարկել կամ տեղափոխել այցը</summary><p>Այո։ Հաստատման նամակում կա անձնական հղում, որով այցը չեղարկվում է մեկ քայլով։ Հետո կարող եք ընտրել նոր ժամ։</p></details>
+      
+    </div>
+  </div>
+  <div class="visit__box">
+    <h2>Որտեղ ենք</h2>
+    <address>Երևան, Արշակունյաց պողոտա 3<br>Մոտ է «Զորավար Անդրանիկ» մետրոյին<br>
+      <a href="tel:+37491595777">+374 91 59 57 77</a><br>
+      
+      <a href="https://wa.me/37491595777" target="_blank" rel="noopener">WhatsApp</a>,
+      <a href="https://www.facebook.com/people/Orthodontic-Dental-Clinic/100066675874499/" target="_blank" rel="noopener">Facebook</a>,
+      <a href="https://yandex.com/maps/org/20575315744/" target="_blank" rel="noopener">քարտեզ</a></address>
+    <table class="hours">
+      <caption class="sr-only">Աշխատանքային ժամեր</caption>
+      
+        <tr><th scope="row">Երկուշաբթի</th><td>09:00–21:00</td></tr>
+      
+        <tr><th scope="row">Երեքշաբթի</th><td>09:00–21:00</td></tr>
+      
+        <tr><th scope="row">Չորեքշաբթի</th><td>09:00–21:00</td></tr>
+      
+        <tr><th scope="row">Հինգշաբթի</th><td>09:00–21:00</td></tr>
+      
+        <tr><th scope="row">Ուրբաթ</th><td>09:00–21:00</td></tr>
+      
+        <tr><th scope="row">Շաբաթ</th><td>09:00–21:00</td></tr>
+      
+        <tr><th scope="row">Կիրակի</th><td>Փակ է</td></tr>
+      
+    </table>
+  </div>
+</section></div>
+  <div data-view="book" hidden><div class="wrap page">
+  <ol class="steps steps--1">
+  <li aria-current="step">Բուժում</li>
+  <li>Ժամ</li>
+  <li>Ձեր տվյալները</li>
+</ol>
+
+  <h1>Ի՞նչ է ձեզ պետք</h1>
+  <p class="lede">Վստահ չե՞ք։ Գրանցվեք խորհրդատվության, մնացածը կորոշեք բժշկի հետ։</p>
+  <ul class="choices">
+    
+      <li><a href="#time-check-up">
+        <span class="choices__name">Օրթոդոնտի խորհրդատվություն</span>
+        <span class="choices__what">Բժիշկը զննում է ատամներն ու կծվածքը, պատասխանում է հարցերին և առաջարկում ուղղման տարբերակներ։</span>
+        <span class="choices__facts">30 րոպե</span>
+      </a></li>
+    
+      <li><a href="#time-braces">
+        <span class="choices__name">Բրեկետների տեղադրում</span>
+        <span class="choices__what">Բրեկետներն ամրացվում են ատամներին, իսկ դրանց միջով անցնող լարը կամաց-կամաց ուղղում է շարքը։</span>
+        <span class="choices__facts">90 րոպե</span>
+      </a></li>
+    
+      <li><a href="#time-braces-visit">
+        <span class="choices__name">Բրեկետների կարգավորում</span>
+        <span class="choices__what">Հերթական այց բուժման ընթացքում։ Բժիշկը ստուգում է ատամները և փոխում կամ ձգում լարը։</span>
+        <span class="choices__facts">30 րոպե</span>
+      </a></li>
+    
+      <li><a href="#time-aligners">
+        <span class="choices__name">Թափանցիկ կապաներ</span>
+        <span class="choices__what">Ատամներն ուղղվում են հերթով փոխվող հանովի կապաներով։ Հանում եք ուտելիս և ատամները մաքրելիս։</span>
+        <span class="choices__facts">60 րոպե</span>
+      </a></li>
+    
+      <li><a href="#time-jaw-joint">
+        <span class="choices__name">Ծնոտային հոդի բուժում</span>
+        <span class="choices__what">Երբ ծնոտը ցավում է, չխկչխկում կամ դժվար է բացվում։ Բժիշկը ստուգում է հոդն ու կծվածքը։</span>
+        <span class="choices__facts">60 րոպե</span>
+      </a></li>
+    
+      <li><a href="#time-surgery">
+        <span class="choices__name">Բերանի խոռոչի վիրաբուժություն</span>
+        <span class="choices__what">Ատամի հեռացում և բերանի խոռոչի այլ վիրահատական միջամտություններ։</span>
+        <span class="choices__facts">60 րոպե</span>
+      </a></li>
+    
+  </ul>
+</div></div>
+  <div data-view="time" hidden></div>
+  <div data-view="details" hidden>
+    <div class="wrap page">
+      <ol class="steps steps--3">
+  <li>Բուժում</li>
+  <li>Ժամ</li>
+  <li aria-current="step">Ձեր տվյալները</li>
+</ol>
+
+      <h1>Ո՞վ է գալու</h1>
+      <div class="split split--form">
+        <div>
+          <p class="notice notice--warning">Այստեղ այցելուն կգրի իր տվյալները։ Առաջարկի մեջ դաշտերը լրացված են օրինակով և չեն փոխվում, որպեսզի ոչ ոք իրական տվյալներ չգրի։</p>
+          <form class="form" id="details">
+            <div class="field"><label for="f-name">Անուն, ազգանուն</label><input id="f-name" value="Օրինակ Այցելու" readonly></div>
+            <div class="form__pair">
+              <div class="field"><label for="f-email">Էլ. փոստ</label><input id="f-email" value="visitor@example.com" readonly></div>
+              <div class="field"><label for="f-phone">Հեռախոս</label><input id="f-phone" value="+374 00 00 00 00" readonly></div>
+            </div>
+            <button class="button" type="submit">Փորձել գրանցումը</button>
+          </form>
+        </div>
+        <aside class="ticket" id="ticket" aria-label="Փորձնական այց"></aside>
+      </div>
+    </div>
+  </div>
+  <div data-view="done" hidden></div>
+  <div data-view="privacy" hidden><div class="wrap page prose">
+  <h1>Ինչ տվյալներ ենք պահում և ինչու</h1>
+  <p class="notice">Սա օրինակելի տեքստ է։ Իրական կլինիկայի համար այն պետք է ստուգի իրավաբանը՝ ըստ «Անձնական տվյալների պաշտպանության մասին» ՀՀ օրենքի։</p>
+  <h2>Երբ գրանցվում եք</h2>
+  <p>Պահում ենք ձեր անունը, էլ. փոստի հասցեն, հեռախոսահամարը, ընտրած բուժումն ու ժամը, ինչպես նաև այն, ինչ գրում եք բժշկի համար։ Դրանք պետք են ձեր այցը կազմակերպելու և ձեզ հետ կապվելու համար։</p>
+  <h2>Ով կարող է տեսնել</h2>
+  <p>Կլինիկայի այն աշխատակիցները, որոնց թույլատրված է, և նրանք, ում տվել եք ձեր անձնական հղումը։ Տվյալները չենք վաճառում և գովազդի համար չենք օգտագործում։</p>
+  <h2>Քուքիներ</h2>
+  <p>Երկուսն են, և երկուսն էլ անհրաժեշտ են կայքի աշխատանքի համար։ Մեկը պաշտպանում է ուղարկվող տվյալները։ Մյուսը պահում է աշխատակիցների մուտքը։ Ձեր գործողություններին չենք հետևում։</p>
+  <h2>Տեսնել կամ ջնջել ձեր տվյալները</h2>
+  <p>Զանգահարեք <a href="tel:+37491595777">+374 91 59 57 77</a>։</p>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap foot__row">
+      <p class="foot__name" lang="en">Orthodontic &amp; Dental Clinic</p>
+      <p>Երևան, Արշակունյաց պողոտա 3<br><a href="tel:+37491595777">+374 91 59 57 77</a></p>
+      <nav aria-label="Լրացուցիչ էջեր">
+        <a href="#privacy">Գաղտնիություն</a>
+      </nav>
+    </div>
+    
+      <p class="wrap foot__demo">Սա առաջարկի նախնական տարբերակ է։ Այցերի տևողությունները, ազատ ժամերը և օրացույցի այցելուները օրինակներ են։ Մի՛ մուտքագրեք իրական անձնական կամ առողջական տվյալներ։</p></footer>
+<script type="application/json" id="data">{"phone": "+374 91 59 57 77", "address": "Երևան, Արշակունյաց պողոտա 3", "slot": 30, "notice": 2, "horizon": 60, "services": [{"slug": "check-up", "name": "Օրթոդոնտի խորհրդատվություն", "minutes": 30, "price": ""}, {"slug": "braces", "name": "Բրեկետների տեղադրում", "minutes": 90, "price": ""}, {"slug": "braces-visit", "name": "Բրեկետների կարգավորում", "minutes": 30, "price": ""}, {"slug": "aligners", "name": "Թափանցիկ կապաներ", "minutes": 60, "price": ""}, {"slug": "jaw-joint", "name": "Ծնոտային հոդի բուժում", "minutes": 60, "price": ""}, {"slug": "surgery", "name": "Բերանի խոռոչի վիրաբուժություն", "minutes": 60, "price": ""}], "dentists": [{"id": 1, "name": "Բժշկի անունը", "role": "Օրթոդոնտ", "services": ["check-up", "braces", "braces-visit", "aligners", "jaw-joint", "surgery"], "hours": [[0, 540, 1260], [1, 540, 1260], [2, 540, 1260], [3, 540, 1260], [4, 540, 1260], [5, 540, 1260]]}], "holidays": {"1-1": "Ամանոր", "1-2": "Ամանոր", "1-6": "Սուրբ Ծնունդ", "1-28": "Բանակի օր", "3-8": "Կանանց տոն", "4-24": "Եղեռնի զոհերի հիշատակի օր", "5-1": "Աշխատանքի օր", "5-9": "Հաղթանակի և խաղաղության տոն", "5-28": "Հանրապետության տոն", "7-5": "Սահմանադրության օր", "9-21": "Անկախության տոն", "12-31": "Ամանոր"}, "months": ["հունվարի", "փետրվարի", "մարտի", "ապրիլի", "մայիսի", "հունիսի", "հուլիսի", "օգոստոսի", "սեպտեմբերի", "հոկտեմբերի", "նոյեմբերի", "դեկտեմբերի"], "monthsShort": ["հնվ", "փտվ", "մրտ", "ապր", "մյս", "հնս", "հլս", "օգս", "սեպ", "հոկ", "նոյ", "դեկ"], "weekdays": ["երկուշաբթի", "երեքշաբթի", "չորեքշաբթի", "հինգշաբթի", "ուրբաթ", "շաբաթ", "կիրակի"], "weekdaysShort": ["երկ", "երք", "չրք", "հնգ", "ուրբ", "շբթ", "կիր"]}</script>
+<script>
+// Two small things on the home page: the visit suggested for each answer, and
+// the slider that straightens the teeth. Both sections still read well without it.
+(() => {
+  const form = document.getElementById("start");
+  const answer = form?.querySelector("[data-answer]");
+  const suggest = () => {
+    const chosen = form.querySelector('input[name="symptom"]:checked');
+    if (!chosen) return;
+    const { treatment, minutes, price } = chosen.dataset;
+    answer.replaceChildren(
+      Object.assign(document.createElement("b"), { textContent: treatment }),
+      `, ${minutes} րոպե${price ? `, ${price}` : ""}։ Վերջնական որոշումը կկայացնի բժիշկը զննումից հետո։`,
+    );
+  };
+
+  const path = document.querySelector("[data-path]");
+  const slider = path.querySelector("input[type=range]");
+  const steps = [...path.querySelectorAll(".path__steps li")];
+  const wire = path.querySelector("[data-wire]");
+  const braces = path.querySelector("[data-braces]");
+  const brackets = [...path.querySelectorAll(".smile__bracket")];
+  const teeth = [...path.querySelectorAll(".smile__tooth")].map((shape, i) => {
+    const { x, y, dx, dy, turn } = shape.dataset;
+    return { shape, bracket: brackets[i], x: +x, y: +y, dx: +dx, dy: +dy, turn: +turn };
+  });
+
+  // For each step: how crooked the teeth still are, and whether braces are on.
+  const STAGES = [[1, 0], [1, 0], [1, 1], [0.35, 1], [0, 0]];
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let crooked = 1;
+  let frame = 0;
+
+  const draw = () => {
+    const points = teeth.map((t) => [t.x + t.dx * crooked, t.y + t.dy * crooked]);
+    teeth.forEach((t, i) => {
+      const place = `translate(${points[i].join(" ")}) rotate(${t.turn * crooked})`;
+      t.shape.setAttribute("transform", place);
+      t.bracket.setAttribute("transform", place);
+    });
+    // A smooth line through every bracket.
+    const all = [[points[0][0] - 60, points[0][1] - 4], ...points, [points.at(-1)[0] + 60, points.at(-1)[1] - 4]];
+    let line = `M${all[0]}`;
+    for (let i = 0; i < all.length - 1; i += 1) {
+      const [before, from, to, after] = [all[i - 1] ?? all[i], all[i], all[i + 1], all[i + 2] ?? all[i + 1]];
+      line += `C${from[0] + (to[0] - before[0]) / 6},${from[1] + (to[1] - before[1]) / 6} `
+        + `${to[0] - (after[0] - from[0]) / 6},${to[1] - (after[1] - from[1]) / 6} ${to}`;
+    }
+    wire.setAttribute("d", line);
+  };
+
+  const show = () => {
+    const stage = Number(slider.value);
+    const [target, on] = STAGES[stage];
+    slider.setAttribute("aria-valuetext", steps[stage].querySelector("h3").textContent);
+    steps.forEach((step, i) => step.classList.toggle("is-now", i === stage));
+    braces.classList.toggle("is-off", !on);
+    cancelAnimationFrame(frame);
+    if (calm.matches) { crooked = target; draw(); return; }
+    const from = crooked;
+    let start = null;
+    const move = (now) => {
+      start ??= now;
+      const t = Math.min((now - start) / 700, 1);
+      crooked = from + (target - from) * (1 - (1 - t) ** 3);
+      draw();
+      if (t < 1) frame = requestAnimationFrame(move);
+    };
+    frame = requestAnimationFrame(move);
+  };
+
+  path.classList.add("is-live");
+  path.querySelector("[data-slide]").hidden = false;
+  slider.addEventListener("input", show);
+  form?.addEventListener("change", suggest);
+  draw();
+  // The browser may restore earlier choices when someone presses Back.
+  window.addEventListener("pageshow", () => { show(); if (form) suggest(); });
+})();
+
+</script>
+<script>
+// Booking without a server. The rules match clinic/scheduling.py; the busy
+// times are samples, and the page never asks who the visitor is.
+{
+  const DATA = JSON.parse(document.getElementById("data").textContent);
+  const MINUTE = 60000, DAY = 86400000;
+  const view = (name) => document.querySelector(`[data-view="${name}"]`);
+  const views = [...document.querySelectorAll("[data-view]")];
+  const start = document.getElementById("start");
+  const form = document.getElementById("details");
+
+  let state = { dentist: null, week: null, slot: null, booking: null };
+
+  // Times are the clock on the wall in Yerevan, kept as if they were UTC, so the
+  // visitor's own time zone never shifts them.
+  const now = () => Date.now() + 4 * 60 * MINUTE;
+  const dayOf = (time) => Math.floor(time / DAY) * DAY;
+  const weekday = (time) => (new Date(time).getUTCDay() + 6) % 7;
+  const clock = (time) => new Date(time).toISOString().slice(11, 16);
+  const dateNumber = (time) => new Date(time).getUTCDate();
+  const monthOf = (time) => new Date(time).getUTCMonth();
+  const dayMonth = (time) => `${dateNumber(time)} ${DATA.months[monthOf(time)]}`;
+  const dayMonthShort = (time) => `${dateNumber(time)} ${DATA.monthsShort[monthOf(time)]}`;
+  const dayFull = (time) => `${DATA.weekdays[weekday(time)]}, ${dayMonth(time)}`;
+  const dayShort = (time) => `${DATA.weekdaysShort[weekday(time)]}, ${dayMonthShort(time)}`;
+  const holiday = (day) => DATA.holidays[`${monthOf(day) + 1}-${dateNumber(day)}`];
+  const lastDay = () => dayOf(now()) + DATA.horizon * DAY;
+
+  const serviceBy = (slug) => DATA.services.find((s) => s.slug === slug);
+  const dentistBy = (id) => DATA.dentists.find((d) => d.id === Number(id));
+  const dentistsFor = (service) => DATA.dentists.filter((d) => d.services.includes(service.slug));
+
+  // The same day always gets the same sample appointments, on every device.
+  const randomFor = (seed) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const sampleBusy = new Map();
+  const busy = (dentist, day) => {
+    const key = `${dentist.id}/${day}`;
+    if (!sampleBusy.has(key)) {
+      const random = randomFor(day / DAY * 31 + dentist.id * 7919);
+      const fill = day <= dayOf(now()) + 5 * DAY ? 0.62 : 0.3;
+      const cells = new Set();
+      for (const [number, from, to] of dentist.hours) {
+        if (number !== weekday(day)) continue;
+        for (let at = from; at < to;) {
+          const service = serviceBy(dentist.services[Math.floor(random() * dentist.services.length)]);
+          if (random() > fill || at + service.minutes > to) { at += DATA.slot; continue; }
+          for (let m = 0; m < service.minutes; m += DATA.slot) cells.add(day + (at + m) * MINUTE);
+          at += service.minutes;
+        }
+      }
+      sampleBusy.set(key, cells);
+    }
+    return sampleBusy.get(key);
+  };
+  const mine = (dentist, cell) => {
+    const b = state.booking;
+    return b && !b.cancelled && b.dentist === dentist.id
+      && cell >= b.start && cell < b.start + serviceBy(b.service).minutes * MINUTE;
+  };
+
+  const freeTimes = (service, day, dentistId) => {
+    if (day < dayOf(now()) || day > lastDay() || holiday(day)) return [];
+    const earliest = now() + DATA.notice * 60 * MINUTE;
+    const found = new Map();
+    for (const dentist of dentistsFor(service)) {
+      if (dentistId && dentist.id !== dentistId) continue;
+      const taken = busy(dentist, day);
+      for (const [number, from, to] of dentist.hours) {
+        if (number !== weekday(day)) continue;
+        for (let at = from; at + service.minutes <= to; at += DATA.slot) {
+          const time = day + at * MINUTE;
+          if (time < earliest || found.has(time)) continue;
+          let free = true;
+          for (let m = 0; m < service.minutes; m += DATA.slot) {
+            const cell = time + m * MINUTE;
+            if (taken.has(cell) || mine(dentist, cell)) free = false;
+          }
+          if (free) found.set(time, { start: time, dentist: dentist.id, service: service.slug });
+        }
+      }
+    }
+    return [...found.values()].sort((a, b) => a.start - b.start);
+  };
+  const nextFree = (service, count, dentistId) => {
+    const found = [];
+    for (let day = dayOf(now()); day <= lastDay() && found.length < count; day += DAY) {
+      const times = freeTimes(service, day, dentistId);
+      if (times.length) found.push(times[0]);
+    }
+    return found;
+  };
+  const slotLink = (slot, inside) =>
+    `<a href="#details" data-slot="${slot.service}/${slot.dentist}/${slot.start}">${inside}</a>`;
+
+  // --- Views -----------------------------------------------------------------
+
+  const steps = (current) => `<ol class="steps steps--${current}">${["Բուժում", "Ժամ", "Ձեր տվյալները"]
+    .map((label, i) => `<li${i + 1 === current ? ' aria-current="step"' : ""}>${label}</li>`).join("")}</ol>`;
+
+  const drawSoon = () => {
+    view("home").querySelector(".soon__list").innerHTML = nextFree(serviceBy("check-up"), 4).map((slot) =>
+      `<li>${slotLink(slot, `<span class="soon__day">${dayShort(slot.start)}</span>
+        <span class="soon__time">${clock(slot.start)}</span>
+        <span class="soon__who">${dentistBy(slot.dentist).role}</span>`)}</li>`).join("");
+  };
+
+  const drawTime = (service) => {
+    const people = dentistsFor(service);
+    const chosen = people.find((d) => d.id === state.dentist);
+    const today = dayOf(now());
+    if (state.week === null) state.week = dayOf(nextFree(service, 1, chosen?.id)[0]?.start ?? today);
+    const asked = Math.min(Math.max(state.week, today), lastDay());
+    const monday = asked - weekday(asked) * DAY, sunday = monday + 6 * DAY;
+    const works = new Set((chosen ? [chosen] : people).flatMap((d) => d.hours.map(([number]) => number)));
+
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      if (i === 6 && !works.has(6)) continue;
+      const day = monday + i * DAY, free = freeTimes(service, day, chosen?.id);
+      const reason = free.length ? "" : day < today ? "Անցել է" : holiday(day) ? `Փակ է՝ ${holiday(day)}`
+        : day > lastDay() ? "Գրանցումը դեռ բաց չէ" : !works.has(i) ? (chosen ? "Չի ընդունում" : "Փակ է") : "Ազատ ժամ չկա";
+      const part = (label, times) => times.length ? `<h4>${label}</h4><ul>${times.map((slot) =>
+        `<li>${slotLink(slot, `${clock(slot.start)}<span class="sr-only">, բժիշկ՝ ${dentistBy(slot.dentist).name}</span>`)}</li>`).join("")}</ul>` : "";
+      const noon = day + 12 * 60 * MINUTE;
+      days.push(`<section class="dayslots${reason ? " is-empty" : ""}${day < today ? " is-past" : ""}">
+        <h3>${DATA.weekdaysShort[i]}, <b>${dayMonthShort(day)}</b></h3>
+        ${reason ? `<p class="dayslots__none">${reason}</p>` : ""}
+        ${part("Մինչև կեսօր", free.filter((s) => s.start < noon))}${part("Կեսօրից հետո", free.filter((s) => s.start >= noon))}
+      </section>`);
+    }
+    const tab = (id, label) => `<a href="#time-${service.slug}" data-dentist="${id}"${(chosen?.id ?? "") === id ? ' aria-current="true"' : ""}>${label}</a>`;
+    const week = (to, label) => `<button class="button button--quiet" type="button" data-week="${to}">${label}</button>`;
+    view("time").innerHTML = `<div class="wrap page">${steps(2)}
+      <h1>Ընտրեք ժամը</h1>
+      <p class="picked"><b>${service.name}</b>, ${service.minutes} րոպե${service.price && `, ${service.price}`}։ <a href="#book">Փոխել բուժումը</a></p>
+      ${people.length > 1 ? `<nav class="tabs" aria-label="Բժիշկ">${tab("", "Ցանկացած բժիշկ")}${people.map((d) => tab(d.id, d.name)).join("")}</nav>` : ""}
+      <div class="weekbar"><h2>${dayMonth(monday)} – ${dayMonth(sunday)}</h2><div>
+        ${monday > today ? week(monday - 7 * DAY, "Նախորդ շաբաթ") : ""}${sunday < lastDay() ? week(monday + 7 * DAY, "Հաջորդ շաբաթ") : ""}
+      </div></div>
+      <div class="days">${days.join("")}</div></div>`;
+  };
+
+  const ticket = (slot, address) => {
+    const service = serviceBy(slot.service);
+    const row = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    return `<p class="ticket__day">${dayFull(slot.start)}</p>
+      <p class="ticket__time">${clock(slot.start)}<span>մինչև ${clock(slot.start + service.minutes * MINUTE)}</span></p>
+      <dl>${row("Բուժում", service.name)}${row("Բժիշկ", dentistBy(slot.dentist).name)}${row("Գին", service.price || "կասի բժիշկը զննումից հետո")}
+      ${address ? row("Հասցե", address) : ""}</dl>`;
+  };
+  const drawDetails = () => {
+    const slot = state.slot;
+    document.getElementById("ticket").innerHTML =
+      ticket(slot) + `<a class="link" href="#time-${slot.service}" data-keep>Ընտրել այլ ժամ</a>`;
+  };
+
+  const drawDone = () => {
+    const b = state.booking;
+    view("done").innerHTML = `<div class="wrap page"><div class="split"><div>${b.cancelled
+      ? `<h1>Այցը չեղարկված է</h1>
+         <p class="lede">Ժամն արդեն ազատ է ուրիշի համար։ Ոչինչ վճարել պետք չէ։</p>
+         <a class="button" href="#time-${b.service}">Ընտրել նոր ժամ</a>`
+      : `<h1>Այսպես կտեսնի այցելուն հաստատումը</h1>
+         <p class="lede">Փորձնական գրանցումն ավարտված է։ Իրական այց չի գրանցվել։</p>
+         <details class="cancel"><summary>Փորձել չեղարկումը</summary>
+           <p>Այցելուն կարող է ինքը չեղարկել այցը, և ժամը կազատվի ուրիշի համար։</p>
+           <button class="button button--quiet" type="button" data-cancel>Չեղարկել այցը</button></details>`}
+      <p class="notice">Իրական կայքում այցելուն կստանա հաստատման նամակ, իսկ այցը կհայտնվի աշխատակիցների օրացույցում։</p>
+      </div><aside class="ticket${b.cancelled ? " is-cancelled" : ""}" aria-label="Այցի մանրամասներ">
+      ${ticket(b, DATA.address)}</aside></div></div>`;
+  };
+
+  // --- Moving between views --------------------------------------------------
+
+  const go = (name) => { if (location.hash === `#${name}`) route(); else location.hash = name; };
+
+  const route = (moveFocus = true) => {
+    const name = location.hash.slice(1);
+    if (name === "main") return;
+    let shown = "home";
+    const service = name.startsWith("time-") && serviceBy(name.slice(5));
+    if (service) { shown = "time"; drawTime(service); }
+    else if (name === "book" || name === "privacy") shown = name;
+    else if (name === "details") {
+      if (!state.slot) return go("book");
+      shown = "details"; drawDetails();
+    } else if (name === "done") {
+      if (!state.booking) return go("start");
+      shown = "done"; drawDone();
+    } else drawSoon();
+
+    views.forEach((element) => { element.hidden = element.dataset.view !== shown; });
+    const target = shown === "home" && name && name !== "start" && document.getElementById(name);
+    if (target) return target.scrollIntoView({ behavior: "instant" });
+    scrollTo({ top: 0, behavior: "instant" });
+    if (moveFocus) {
+      const heading = view(shown).querySelector("h1");
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  };
+
+  document.addEventListener("click", (event) => {
+    const hit = event.target.closest("a[href^='#'], button[data-week], button[data-cancel]");
+    if (!hit) return;
+    if (hit.dataset.slot) {
+      const [service, dentist, time] = hit.dataset.slot.split("/");
+      state.slot = { service, dentist: Number(dentist), start: Number(time) };
+    } else if (hit.dataset.week) {
+      state.week = Number(hit.dataset.week);
+      route(false);
+      return;
+    } else if ("cancel" in hit.dataset) {
+      state.booking.cancelled = true;
+      route();
+      return;
+    } else if (hit.hash.startsWith("#time-") && !("keep" in hit.dataset)) {
+      const samePage = hit.hash === location.hash;
+      state.dentist = Number(hit.dataset.dentist) || null;
+      if (!samePage) state.week = null;
+    }
+    // A link to the view already on screen changes no address, so redraw it here.
+    if (hit.hash === location.hash) { event.preventDefault(); route(!hit.closest(".tabs")); }
+  });
+  addEventListener("hashchange", () => route());
+
+  start.addEventListener("submit", (event) => {
+    event.preventDefault();
+    state.dentist = state.week = null;
+    const symptom = start.querySelector('input[name="symptom"]:checked');
+    const service = symptom && DATA.services.find((s) => s.name === symptom.dataset.treatment);
+    go(service ? `time-${service.slug}` : "book");
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    state.booking = { ...state.slot, cancelled: false };
+    state.slot = null;
+    go("done");
+  });
+
+  route(false);
+}
+
+</script>
+</body>
+</html>
